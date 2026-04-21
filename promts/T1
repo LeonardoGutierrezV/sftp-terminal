@@ -1,0 +1,63 @@
+# PROMPT: Generación de Clase de Configuración T1
+
+## REQUISITOS TÉCNICOS
+- **Lenguaje:** Python
+
+## ESTRUCTURA DE LA CLASE
+Genera la clase T1 con las siguientes especificaciones:
+
+## Especificaciones Técnicas:
+
+- Compatibilidad: Debe poder utilizarse para Linux, o Windows. CLI o GUI
+
+- Instanciación: La clase debe poder importarse e instanciarse en otros scripts.
+
+- Comunicación: Debe usar la librería requests para realizar una petición GET a la siguiente URL:https://script.google.com/macros/s/AKfycbyiqaYpnQjAqtHVZ2-eADtKa6pmMY9Odo3LrxldQQANxZRmLHfyrm51YnYCRm8zrhY5/exec?spreadsheetId=1j9PgKOacvJen9DnAz8Y9rD7FdSQByPiElhtMaFNXimc&sheetName=SFTP&control=Tenneco
+- Procesamiento de Datos: La API devuelve un JSON con una lista bajo la clave "sftp". La clase debe extraer el primer elemento de dicha lista para asignar sus propiedades.
+
+## Tareas
+
+### Paso 1: Dependencias
+    1. Con base en la resisicion instala las dependencias necesarias mediante pip install
+
+### Paso 2: Codificación
+    1. Genera el código para una clase de Python llamada T1 diseñada para recuperar parámetros de configuración desde una API de Google Apps Script.
+
+## Propiedades de Salida (Mapeo):
+Al instanciarse o llamar a un método de carga, la clase debe exponer las siguientes propiedades:
+
+CONTROL (String)
+
+TIMER (Integer)
+
+EXTENCION (String)
+
+NWD_IP (String)
+
+NWD_PATH (String)
+
+NWD_USER (String)
+
+NWD_PASS (String)
+
+NWD_DRIVE (String)
+
+SFTP_HOST (String)
+
+SFTP_PORT (Integer)
+
+SFTP_USER (String)
+
+SFTP_PASS (String)
+
+SFTP_RDIR (String)
+
+Autorizado (Boolean): True si la lista "sftp" contiene datos válidos, False si está vacía o hay error de conexión.
+
+Requerimientos de Código:
+
+Incluye un bloque try-except para capturar errores de conexión o parsing.
+
+Asegura que los valores numéricos (TIMER, SFTP_PORT) se conviertan explícitamente a int.
+
+Añade un método __repr__ para facilitar la depuración visual de la configuración cargada.

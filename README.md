@@ -68,6 +68,21 @@ $ git branch -a
 * nombreRama
 
 # Para intregrar cambios es necesario regresar a la ramna que va a recibir los cambios recuerde agregar y guardar cambios
-git switch 
+git switch master
+# esto actualkizara el nombre de la rama activa y lucira de este modo:
+ ~/proyectos/sftp-terminal (master)
+
+ # Podemos validar la rama activa
+$ git branch -a
+* master
+  nombreRama
+
+# Aplicar los cambios
+git merge nombreRama
+# Arijara un mensaje como el siguiente
+Updating 5d97c71..786fa0b
+Fast-forward
+ README.md | 40 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
 ```
 

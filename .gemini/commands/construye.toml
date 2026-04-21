@@ -1,0 +1,50 @@
+description = 'Construye una clase con base en un archivo que contiene un prompt'
+
+prompt = '''
+### REGLA CRÍTICA DE EJECUCIÓN
+Cualquier fallo en las validaciones siguientes implica detener la ejecución. No ignores errores de shell.
+
+### PASO 0: VALIDAR_ARGUMENTOS (Prioridad Absoluta)
+- SI el argumento {{args}} está vacío o no fue proporcionado:
+    1. Notifica al usuario: "Error: No se proporcionó el nombre del prompt. Uso: /comando <nombre_archivo>"
+    2. ABORTA el proceso inmediatamente. No realices ninguna otra acción.
+- SI el argumento existe: Procede al PASO 1.
+
+### PASO 1: VALIDAR_GIT_STATUS
+Ejecuta 'git status --porcelain'. 
+- SI la salida NO está vacía (existen cambios staged, unstaged o untracked):
+    1. Informa: "Error: Tienes cambios pendientes en la rama actual."
+    2. ABORTA.
+- SI la salida está vacía: Salta a VALIDAR_DIRECTORIO.
+
+### PASO 2: VALIDAR_DIRECTORIO
+- SI el directorio '/prompts' NO existe:
+    1. Notifica: "Carpeta /prompts no encontrada."
+    2. Solicita permiso para ejecutar: 'mkdir prompts'.
+    3. Una vez creada, instruye al usuario a colocar sus archivos ahí y ABORTA.
+- SI existe: Salta a VALIDAR_CONTENIDO.
+
+### PASO 3: VALIDAR_CONTENIDO
+- SI '/prompts' está vacío:
+    1. Informa: "No hay archivos en /prompts."
+    2. ABORTA.
+- SI contiene archivos: Busca el archivo "{{args}}" dentro de '/prompts'.
+    - SI el archivo no existe: Informa "Archivo {{args}} no encontrado" y ABORTA.
+    - SI existe: Lee su contenido y procede a EJECUCION_MAESTRA.
+
+### PASO 4: EJECUCION_MAESTRA
+1. **Designacion:** Genera un nombre de rama <nombreRama>: {{args}} + timestamp(yymmddHHMM).
+2. **Descripcion: ** Muestra el comando que intentas ejecutar para cambiar de rama ejemplo: git switch -c <nombreRama>
+2. **Cambio de rama:** Ejecuta 'git switch -c <nombreRama>'.
+3. **TDD (Test Driven Development):** - Crea '/test/{{args}}_test.py'.
+   - Escribe pruebas unitarias basadas en la lógica del prompt leído.
+4. **Implementación:**
+   - Crea 'src/{{args}}.py'.
+   - Escribe el código de la clase siguiendo estrictamente el prompt.
+   - Escribe el codigo de ejemplo para la prueba de instansiación de la clase e implementación al final del archivo.
+5. **Verificación:**
+   - Ejecuta las pruebas.
+   - SI fallan: Tienes un máximo de 3 intentos para corregir 'src/{{args}}.py' basándote en el error.
+   - SI persisten los fallos tras 3 intentos: Informa el error técnico y detente.
+6. **Dependencias:** Ejecuta el comando pip freeze > requirements.txt   
+7. **Finalización:** Informa: "Clase {{args}} creada y verificada con éxito en rama <nombre_rama>.'''
