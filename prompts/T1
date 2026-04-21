@@ -22,9 +22,10 @@ Genera la clase T1 con las siguientes especificaciones:
 
 ### Paso 2: Codificación
     1. Genera el código para una clase de Python llamada T1 diseñada para recuperar parámetros de configuración desde una API de Google Apps Script.
+    2. En modo de desarrollo imprime en pantalla el resultado obtenido de la consulta
 
 ## Propiedades de Salida (Mapeo):
-Al instanciarse o llamar a un método de carga, la clase debe exponer las siguientes propiedades:
+Al instanciarse o llamar a un método de carga, la clase debe exponer las siguientes propiedades obteniendo el valor del elemento JSON correspondiente:
 
 CONTROL (String)
 
