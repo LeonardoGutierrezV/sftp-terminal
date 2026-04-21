@@ -33,3 +33,41 @@ Se crea el directorio para almacenar el codigo fuente.
 ```bash
 mkdir src
 ```
+
+## Control de versiones
+
+El manejo basico de las versiones del aplicativo se gestiona con los comandos basicos de git
+
+```bash
+# revisar el estatus del seguimiento
+git status
+
+# Agregar todos los archivos para seguimiento
+git add.
+
+# Guardar los cambios con un comentario de seguimientos
+git commit -m "Comentario informativo para el seguimiento"
+```
+
+Manejo de ramas
+
+```bash
+# cambiar de rama "-c" indica que se va a crear la rama.
+git switch -c nombreRama
+
+# El resultado sera algo similar a esto.
+~/proyectos/sftp-terminal (nombreRama)
+$ 
+
+# Para ver las ramas activas de nuestro repositorio
+git branch -a
+
+# El resultado sera algo similar a esto
+$ git branch -a
+  master
+* nombreRama
+
+# Para intregrar cambios es necesario regresar a la ramna que va a recibir los cambios recuerde agregar y guardar cambios
+git switch 
+```
+
