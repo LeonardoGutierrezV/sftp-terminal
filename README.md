@@ -1,5 +1,12 @@
 # SFTP Terminal
 
+El proyecto se encuentra almacenado en el siguiente repertorio de github.
+
+```bash
+git remote add sftp https://github.com/LeonardoGutierrezV/sftp-terminal.git
+git push -u sftp main
+```
+
 ## Creación del proyecto
 
 ```bash
