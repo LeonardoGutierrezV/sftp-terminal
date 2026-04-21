@@ -1,0 +1,40 @@
+# PROMPT: Generación de Clase de Configuración T1 (v2.0)
+
+## OBJETIVO
+Crear una clase de Python llamada `T1` especializada en la recuperación y mapeo de parámetros de configuración SFTP desde una API de Google Apps Script.
+
+## REQUISITOS TÉCNICOS
+- **Lenguaje:** Python 3.10+
+- **Dependencia:** `requests`
+- **Compatibilidad:** Multiplataforma (Windows/Linux), apta para CLI o GUI.
+
+## ESPECIFICACIONES DE LA CLASE
+
+### 1. Estructura y Comunicación
+- **Constante de Clase:** Definir `URL` con la dirección: `https://script.google.com/macros/s/AKfycbyiqaYpnQjAqtHVZ2-eADtKa6pmMY9Odo3LrxldQQANxZRmLHfyrm51YnYCRm8zrhY5/exec?spreadsheetId=1j9PgKOacvJen9DnAz8Y9rD7FdSQByPiElhtMaFNXimc&sheetName=SFTP&control=Tenneco`
+- **Constructor (__init__):** Debe inicializar todas las propiedades de salida con valores por defecto ("", 0 o False) y llamar automáticamente al método privado de carga.
+- **Método Privado (_load_config):** 
+    - Realizar una petición GET a `self.URL` con un timeout de 10 segundos.
+    - Validar que la respuesta sea exitosa (raise_for_status).
+    - El JSON devuelto contiene una clave "sftp" con una lista. Se debe extraer el primer elemento ([0]).
+    - Si la lista contiene datos, mapear las propiedades y establecer self.Autorizado = True.
+
+### 2. Mapeo de Propiedades (Mayúsculas)
+La clase debe exponer las siguientes propiedades, obteniendo el valor de las claves correspondientes en el JSON:
+- **Identificación:** CONTROL (String)
+- **Operación:** TIMER (Integer)
+- **Archivos:** EXTENCION (String)
+- **Red Local (NWD):** NWD_IP, NWD_PATH, NWD_USER, NWD_PASS, NWD_DRIVE (Strings)
+- **Servidor Remoto (SFTP):** SFTP_HOST (String), SFTP_PORT (Integer), SFTP_USER, SFTP_PASS, SFTP_RDIR (Strings)
+- **Estado:** Autorizado (Boolean: True si se cargaron datos, False en caso contrario o error).
+
+### 3. Robustez y Visualización
+- **Conversión de Tipos:** Asegurar que TIMER y SFTP_PORT se conviertan explícitamente a int, y el resto a str.
+- **Manejo de Errores:** Envolver la carga en un bloque try-except que capture cualquier excepción, imprima un mensaje descriptivo y asegure que Autorizado quede en False.
+- **Depuración:** Implementar el método __repr__ que devuelva un string formateado con el estado de Autorizado, CONTROL, SFTP_HOST y SFTP_PORT.
+
+### 4. Bloque de Ejecución (Main)
+Incluir al final del archivo un bloque if __name__ == "__main__": que:
+1. Instancie la clase T1.
+2. Verifique si está Autorizado.
+3. Imprima el objeto instanciado para visualizar la configuración cargada.
