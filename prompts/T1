@@ -1,64 +1,40 @@
-# PROMPT: Generación de Clase de Configuración T1
+# PROMPT: Generación de Clase de Configuración T1 (v2.0)
+
+## OBJETIVO
+Crear una clase de Python llamada `T1` especializada en la recuperación y mapeo de parámetros de configuración SFTP desde una API de Google Apps Script.
 
 ## REQUISITOS TÉCNICOS
-- **Lenguaje:** Python
+- **Lenguaje:** Python 3.10+
+- **Dependencia:** `requests`
+- **Compatibilidad:** Multiplataforma (Windows/Linux), apta para CLI o GUI.
 
-## ESTRUCTURA DE LA CLASE
-Genera la clase T1 con las siguientes especificaciones:
+## ESPECIFICACIONES DE LA CLASE
 
-## Especificaciones Técnicas:
+### 1. Estructura y Comunicación
+- **Constante de Clase:** Definir `URL` con la dirección: `https://script.google.com/macros/s/AKfycbyiqaYpnQjAqtHVZ2-eADtKa6pmMY9Odo3LrxldQQANxZRmLHfyrm51YnYCRm8zrhY5/exec?spreadsheetId=1j9PgKOacvJen9DnAz8Y9rD7FdSQByPiElhtMaFNXimc&sheetName=SFTP&control=Tenneco`
+- **Constructor (__init__):** Debe inicializar todas las propiedades de salida con valores por defecto ("", 0 o False) y llamar automáticamente al método privado de carga.
+- **Método Privado (_load_config):** 
+    - Realizar una petición GET a `self.URL` con un timeout de 10 segundos.
+    - Validar que la respuesta sea exitosa (raise_for_status).
+    - El JSON devuelto contiene una clave "sftp" con una lista. Se debe extraer el primer elemento ([0]).
+    - Si la lista contiene datos, mapear las propiedades y establecer self.Autorizado = True.
 
-- Compatibilidad: Debe poder utilizarse para Linux, o Windows. CLI o GUI
+### 2. Mapeo de Propiedades (Mayúsculas)
+La clase debe exponer las siguientes propiedades, obteniendo el valor de las claves correspondientes en el JSON:
+- **Identificación:** CONTROL (String)
+- **Operación:** TIMER (Integer)
+- **Archivos:** EXTENCION (String)
+- **Red Local (NWD):** NWD_IP, NWD_PATH, NWD_USER, NWD_PASS, NWD_DRIVE (Strings)
+- **Servidor Remoto (SFTP):** SFTP_HOST (String), SFTP_PORT (Integer), SFTP_USER, SFTP_PASS, SFTP_RDIR (Strings)
+- **Estado:** Autorizado (Boolean: True si se cargaron datos, False en caso contrario o error).
 
-- Instanciación: La clase debe poder importarse e instanciarse en otros scripts.
+### 3. Robustez y Visualización
+- **Conversión de Tipos:** Asegurar que TIMER y SFTP_PORT se conviertan explícitamente a int, y el resto a str.
+- **Manejo de Errores:** Envolver la carga en un bloque try-except que capture cualquier excepción, imprima un mensaje descriptivo y asegure que Autorizado quede en False.
+- **Depuración:** Implementar el método __repr__ que devuelva un string formateado con el estado de Autorizado, CONTROL, SFTP_HOST y SFTP_PORT.
 
-- Comunicación: Debe usar la librería requests para realizar una petición GET a la siguiente URL:https://script.google.com/macros/s/AKfycbyiqaYpnQjAqtHVZ2-eADtKa6pmMY9Odo3LrxldQQANxZRmLHfyrm51YnYCRm8zrhY5/exec?spreadsheetId=1j9PgKOacvJen9DnAz8Y9rD7FdSQByPiElhtMaFNXimc&sheetName=SFTP&control=Tenneco
-- Procesamiento de Datos: La API devuelve un JSON con una lista bajo la clave "sftp". La clase debe extraer el primer elemento de dicha lista para asignar sus propiedades.
-
-## Tareas
-
-### Paso 1: Dependencias
-    1. Con base en la resisicion instala las dependencias necesarias mediante pip install
-
-### Paso 2: Codificación
-    1. Genera el código para una clase de Python llamada T1 diseñada para recuperar parámetros de configuración desde una API de Google Apps Script.
-    2. En modo de desarrollo imprime en pantalla el resultado obtenido de la consulta
-
-## Propiedades de Salida (Mapeo):
-Al instanciarse o llamar a un método de carga, la clase debe exponer las siguientes propiedades obteniendo el valor del elemento JSON correspondiente:
-
-CONTROL (String)
-
-TIMER (Integer)
-
-EXTENCION (String)
-
-NWD_IP (String)
-
-NWD_PATH (String)
-
-NWD_USER (String)
-
-NWD_PASS (String)
-
-NWD_DRIVE (String)
-
-SFTP_HOST (String)
-
-SFTP_PORT (Integer)
-
-SFTP_USER (String)
-
-SFTP_PASS (String)
-
-SFTP_RDIR (String)
-
-Autorizado (Boolean): True si la lista "sftp" contiene datos válidos, False si está vacía o hay error de conexión.
-
-Requerimientos de Código:
-
-Incluye un bloque try-except para capturar errores de conexión o parsing.
-
-Asegura que los valores numéricos (TIMER, SFTP_PORT) se conviertan explícitamente a int.
-
-Añade un método __repr__ para facilitar la depuración visual de la configuración cargada.
+### 4. Bloque de Ejecución (Main)
+Incluir al final del archivo un bloque if __name__ == "__main__": que:
+1. Instancie la clase T1.
+2. Verifique si está Autorizado.
+3. Imprima el objeto instanciado para visualizar la configuración cargada.
