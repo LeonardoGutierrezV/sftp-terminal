@@ -1,0 +1,47 @@
+# PROMPT: GENERACIÓN DE CLASE ENTORNO (PYTHON CLI)
+
+Actúa como un desarrollador Senior de Python experto en sistemas y aplicaciones de consola. Tu tarea es generar el código fuente para la clase `Entorno` siguiendo las especificaciones técnicas detalladas a continuación.
+
+## 1. OBJETIVO DE LA CLASE
+Generar una clase denominada `Entorno` diseñada para centralizar la información técnica del sistema, hardware y dimensiones de la terminal. 
+- **Inyección de Dependencias:** La clase debe ser independiente, permitiendo ser instanciada globalmente o transferida como parámetro a otros módulos.
+- **Ubicación:** El código debe estar listo para ser guardado en `src/entorno.py`.
+
+## 2. REQUISITOS TÉCNICOS Y DEPENDENCIAS
+- Utilizar exclusivamente la librería estándar de Python: `os`, `sys`, `platform`, `socket`, `subprocess`, `asyncio`, `datetime`.
+- No utilizar librerías externas (como `psutil`) a menos que sea estrictamente necesario por una limitación del sistema operativo.
+
+## 3. ESPECIFICACIONES DE DATOS
+### Catálogo de Plataformas (ID -> SO)
+Implementar una lógica interna de mapeo:
+- `0`: NoIdentificado
+- `1`: Windows
+- `2`: Linux
+- `3`: ChromeOS (Detectar mediante `/etc/lsb-release` o validando el entorno Crostini).
+
+### Propiedades de Salida (Getters / @property)
+- **sistema**: (str) Nombre del SO basado en el catálogo anterior.
+- **id_so**: (int) ID numérico del SO actual.
+- **host**: (str) Nombre del dispositivo (usar `socket.gethostname()`).
+- **aplicacion**: (str) Nombre completo del script recibido en el constructor.
+- **nombre**: (str) Nombre de la aplicación sin la extensión de archivo.
+- **width**: (int) Ancho actual de la terminal (caracteres).
+- **height**: (int) Alto actual de la terminal (filas).
+
+### Identificación de Hardware (Lógica Asíncrona)
+Implementar un método asíncrono para recuperar el serial del equipo:
+- **Windows**: Ejecutar `wmic bios get serialnumber`. Si falla, intentar recuperar el UUID mediante comandos de registro o PowerShell.
+- **Linux/ChromeOS**: Intentar leer `/sys/class/dmi/id/product_uuid` o `/var/lib/dbus/machine-id`.
+
+## 4. MÉTODOS REQUERIDOS
+- **sid()**: Retorna un String con formato `*YYMMDDHHmm` (basado en la fecha actual).
+- **sidc()**: Retorna un String con formato `*YYMMDDHHmmss` (incluye segundos).
+- **check_wmic()**: (Coroutine -> bool) Devuelve `True` si el sistema es Windows y el comando `wmic` es ejecutable en el entorno actual.
+
+## 5. BLOQUE DE EJECUCIÓN (TEST)
+Incluir al final del archivo un bloque `if __name__ == "__main__":` que:
+1. Instancie la clase `Entorno` pasando el nombre del archivo actual (`sys.argv[0]`).
+2. Ejecute la lógica asíncrona mediante `asyncio.run()`.
+3. Imprima los valores en consola siguiendo estrictamente este formato:
+   - `Propiedad <NombrePropiedad>: <Valor>`
+   - `Metodo <NombreMetodo>: <Resultado>`
